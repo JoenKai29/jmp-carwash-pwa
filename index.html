@@ -1,0 +1,4159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#145b32">
+<link rel="manifest" href="manifest.json">
+<title>JMP Car Wash</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1519;color:#f5faf6;font-family:Arial,sans-serif}button{font:inherit;cursor:pointer}main{max-width:480px;margin:auto;padding:24px 20px 100px}header{display:flex;align-items:center;gap:12px;margin-bottom:28px}header img{width:48px;height:48px;border-radius:12px}h1{font-size:21px;margin:0}small,.muted{color:#a9bbb4}h2{font-size:22px;margin:8px 0 18px}.card{background:#1a2b2a;border:1px solid #315044;border-radius:20px;padding:20px;margin-bottom:18px}.green{background:#145b32}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}.stamp{aspect-ratio:1;border:2px dashed #82a18d;border-radius:50%;display:grid;place-items:center;color:#a9bbb4;font-weight:bold}.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions button,.primary{border:0;border-radius:12px;padding:14px;background:#53d57d;color:#10281a;font-weight:bold}.actions button:nth-child(2){background:#263c35;color:white}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;background:#172620;border-top:1px solid #345047;padding:10px 6px max(10px,env(safe-area-inset-bottom));justify-content:space-around}.nav button{border:0;background:none;color:#a9bbb4;font-size:12px;padding:8px 4px;display:grid;gap:5px;text-align:center}.nav button span{font-size:22px}.nav button.active{color:#53d57d}.reward{padding:14px 0;border-bottom:1px solid #315044}.reward:last-child{border:0}.notice{font-size:12px;color:#a9bbb4;line-height:1.5}.red{color:#ff6470}.view[hidden]{display:none}[hidden]{display:none!important}.stamp.filled{background:#53d57d;color:#10281a;border-style:solid}.login-msg{min-height:1.2em}.login-msg:empty{display:none}.account-card [disabled]{opacity:.6}.status{color:#a9bbb4;font-size:12px}.logout{background:#263c35;color:white;border:1px solid #49645a;border-radius:10px;padding:12px;width:100%;margin-top:12px}
+.login-form{display:grid;gap:12px}.login-form label{font-size:13px;color:#b9cbc2}.login-form input{width:100%;padding:14px;background:#101d1a;border:1px solid #49645a;border-radius:10px;color:white;font:inherit}.pass-row{position:relative}.pass-row input{padding-right:75px}.pass-row button{position:absolute;right:8px;top:5px;background:none;border:0;color:#53d57d;padding:9px}.login-form button:disabled{opacity:.6}.login-msg{font-size:13px;color:#ff8a91;margin:0}.login-msg:empty{display:none}
+.account-card{background:#192c35;border:1px solid #345044;padding:20px;border-radius:20px}
+.account-card h3{color:#53d57d;font-size:24px;margin:4px 0 16px}
+.register-line{text-align:center;margin:0 0 22px;font-size:15px}
+.text-link{background:none;border:0;padding:0;color:#53d57d;text-decoration:underline;font-weight:bold}
+.account-card .login-form{gap:14px}
+.account-card .login-form input{background:#fff;color:#17212a;border:1px solid #e2e8eb;border-radius:10px;padding:14px;min-height:50px}
+.account-card .login-form input:focus{outline:2px solid #53d57d;outline-offset:2px}
+.account-card .pass-row input{padding-right:52px}
+.account-card .pass-row button{right:6px;top:3px;height:44px;width:44px;padding:10px;display:grid;place-items:center;color:#263238}
+.account-card .primary{width:100%;min-height:50px;text-transform:uppercase}
+.create-account{width:100%;margin-top:16px;background:#e3e8eb;color:#14232e;border:0;border-radius:10px;padding:14px;font-weight:bold;min-height:50px}
+.register-msg{font-size:13px;color:#b9cbc2;line-height:1.5}
+.register-msg:empty{display:none}
+.social{border-top:1px solid #42545b;margin-top:24px;padding-top:20px;text-align:center;font-size:12px}
+.social a{display:flex;align-items:center;justify-content:center;gap:10px;color:white;text-decoration:none;font-size:14px;font-weight:bold;margin-top:14px}
+.fb-icon{background:#1877f2;color:white;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;font:bold 26px Arial,sans-serif}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ===== JMP BOOKING PREMIUM DESIGN ===== */
+
+#booking {
+  padding-bottom: 100px;
+}
+
+#booking h2 {
+  margin-bottom: 20px;
+}
+
+#booking .card {
+  padding: 20px;
+  border-radius: 18px;
+  box-sizing: border-box;
+}
+
+#booking .card + .card {
+  margin-top: 16px;
+}
+
+#booking h3 {
+  margin: 0 0 20px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+#booking label {
+  display: block;
+  margin: 16px 0 8px;
+  color: #a9c4b7;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+#booking input,
+#booking select {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border: 1px solid #315043;
+  border-radius: 10px;
+  background: #10231e;
+  color: #f3fff6;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+#booking input::placeholder {
+  color: #79988a;
+}
+
+#booking input[readonly] {
+  background: #12251f;
+  color: #d8f5e2;
+  cursor: default;
+}
+
+#booking select {
+  appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2387b79a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px;
+}
+
+#booking input:focus,
+#booking select:focus {
+  border-color: #50d47d;
+}
+
+#booking input[type="date"] {
+  color-scheme: dark;
+}
+
+#booking .muted {
+  margin-top: 16px;
+  color: #92ad9e;
+  font-size: 12px;
+}
+
+#booking .card p:not(.muted) {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  margin: 0;
+  border-bottom: 1px solid #294238;
+  font-size: 13px;
+}
+
+#booking .card p strong {
+  color: #dff8e7;
+  text-align: right;
+}
+
+#booking #confirmBooking {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 10px;
+  background: #50d47d;
+  color: #0b2818;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#booking #confirmBooking:active {
+  transform: scale(0.98);
+}
+
+/* JMP Booking Message */
+#bookingMessage {
+  white-space: pre-line;
+  line-height: 1.7;
+  margin-top: 12px;
+  font-size: 13px;
+}
+/* JMP CUSTOMER INFORMATION */
+
+.customer-info {
+  margin: 15px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.customer-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.customer-info-row span {
+  color: #a4b9b0;
+  font-size: 13px;
+}
+
+.customer-info-row strong {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+}
+/* JMP HOME - REFRESH LOYALTY BUTTON */
+.refresh-home-btn {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin: 15px 0 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #4dd47e;
+  color: #071b12;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.refresh-home-btn:active {
+  transform: scale(0.98);
+}
+#cardStatus {
+  color: #50d47d;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  margin: 14px 0;
+}
+/* JMP MY BOOKINGS */
+.my-bookings {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #29423c;
+}
+
+.my-bookings h3 {
+  color: #ffffff;
+  font-size: 19px;
+  margin: 0 0 15px;
+}
+
+.booking-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.booking-tab {
+  padding: 12px;
+  border: 1px solid #345047;
+  border-radius: 9px;
+  background: #20362e;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.booking-tab.active {
+  background: #50d47d;
+  border-color: #50d47d;
+  color: #0b2116;
+}
+
+.booking-empty {
+  padding: 20px 12px;
+  border: 1px dashed #345047;
+  border-radius: 10px;
+  color: #a9bbb3;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* BOOKING HISTORY PAGINATION */
+
+.booking-pagination{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:18px 0;
+}
+
+.booking-pagination[hidden]{
+  display:none;
+}
+
+.booking-page-btn{
+  flex:1;
+  background:#132b20;
+  border:1px solid #286346;
+  color:#72d895;
+  padding:12px 8px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.booking-page-btn:hover{
+  background:#1b4932;
+}
+
+.booking-page-btn:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+}
+
+#bookingPageInfo{
+  color:#a9bdb5;
+  font-size:12px;
+  font-weight:600;
+  text-align:center;
+  white-space:nowrap;
+}
+
+.refresh-bookings-btn {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  border: 1px solid #50d47d;
+  border-radius: 10px;
+  background: transparent;
+  color: #50d47d;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ===== JMP MY BOOKINGS ===== */
+
+#myBookingsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.booking-item {
+  background: #12251f;
+  border: 1px solid #29463a;
+  border-radius: 14px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.booking-item-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.booking-item-heading strong {
+  color: #fff;
+  font-size: 14px;
+  flex: 1;
+}
+
+.booking-item p {
+  margin: 0;
+  color: #b8cec3;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.booking-item small {
+  color: #829e90;
+  font-size: 10px;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.booking-status {
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.booking-status.pending {
+  color: #facc15;
+  background: rgba(250, 204, 21, .12);
+}
+
+.booking-status.confirmed {
+  color: #50d47d;
+  background: rgba(80, 212, 125, .12);
+}
+
+.booking-status.completed {
+  color: #60a5fa;
+  background: rgba(96, 165, 250, .12);
+}
+
+.booking-status.cancelled {
+  color: #f87171;
+  background: rgba(248, 113, 113, .12);
+}
+
+.booking-empty {
+  text-align: center;
+  color: #8ba99b;
+  font-size: 12px;
+  padding: 14px 10px;
+  border: 1px dashed #29463a;
+  border-radius: 10px;
+}
+.cancel-booking-btn {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px 14px;
+  border: 1px solid #e66b6b;
+  border-radius: 9px;
+  background: rgba(220, 65, 65, 0.08);
+  color: #ff8585;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.cancel-booking-btn:hover {
+  background: #dc4141;
+  color: #ffffff;
+}
+
+.cancel-booking-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* ===== JMP CANCEL BOOKING MODAL ===== */
+
+.cancel-modal[hidden] {
+  display: none !important;
+}
+
+.cancel-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
+  box-sizing: border-box;
+}
+
+.cancel-modal-box {
+  width: 100%;
+  max-width: 340px;
+  padding: 24px;
+  box-sizing: border-box;
+  background: #10251e;
+  border: 1px solid #29463a;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+}
+
+.cancel-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #ff6b6b;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.cancel-modal-box h2 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-size: 21px;
+}
+
+.cancel-modal-desc {
+  margin: 0 0 20px;
+  color: #a5bdb2;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cancel-modal-details {
+  padding: 15px;
+  margin-bottom: 22px;
+  background: #0b1c16;
+  border: 1px solid #294238;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.cancel-modal-details strong {
+  display: block;
+  margin-bottom: 12px;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.cancel-modal-details p {
+  margin: 8px 0;
+  color: #c0d8cc;
+  font-size: 12px;
+}
+
+.cancel-modal-details small {
+  display: block;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #294238;
+  color: #78988a;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.cancel-modal-confirm,
+.cancel-modal-close {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cancel-modal-confirm {
+  margin-bottom: 10px;
+  border: 1px solid #ef5350;
+  background: #e5484d;
+  color: #ffffff;
+}
+
+.cancel-modal-confirm:hover {
+  background: #c9353b;
+}
+
+.cancel-modal-close {
+  border: 1px solid #45ce7a;
+  background: transparent;
+  color: #45ce7a;
+}
+
+.cancel-modal-close:hover {
+  background: rgba(69, 206, 122, 0.12);
+}
+
+.cancel-modal-confirm:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@keyframes cancelModalFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cancel-modal:not([hidden]) .cancel-modal-box {
+  animation: cancelModalFade 0.25s ease-out;
+}
+/* ===== JMP BOOKING SUCCESS MODAL ===== */
+
+.success-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: rgba(69, 206, 122, 0.12);
+  border: 2px solid #45ce7a;
+  color: #45ce7a;
+  font-size: 38px;
+  font-weight: bold;
+  box-shadow: 0 0 25px rgba(69, 206, 122, 0.2);
+}
+
+.success-status-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #0b1c16;
+  border: 1px solid #294238;
+  text-align: center;
+}
+
+.success-status-box small {
+  color: #78988a;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.success-status-box strong {
+  color: #ff6b6b;
+  font-size: 14px;
+}
+
+.success-modal-btn {
+  width: 100%;
+  min-height: 46px;
+  border: none;
+  border-radius: 10px;
+  background: #45ce7a;
+  color: #092019;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.success-modal-btn:hover {
+  background: #35b96a;
+}
+
+.success-modal-btn:active {
+  transform: scale(0.97);
+}
+/* ===== JMP BOOKING DETAILS MODAL ===== */
+
+.booking-details-modal[hidden] {
+  display: none !important;
+}
+
+.booking-details-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(5px);
+}
+
+.booking-details-box {
+  width: 100%;
+  max-width: 360px;
+
+  background: #10271f;
+  border: 1px solid #25483a;
+  border-radius: 22px;
+
+  padding: 22px;
+
+  color: #ffffff;
+
+  box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+
+  animation: bookingDetailsPop 0.25s ease;
+}
+
+@keyframes bookingDetailsPop {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.booking-details-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+}
+
+.booking-details-header h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.booking-details-x {
+  width: 35px;
+  height: 35px;
+
+  border: 1px solid #315344;
+  border-radius: 50%;
+
+  background: transparent;
+  color: #ffffff;
+
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.booking-details-content {
+  display: flex;
+  flex-direction: column;
+
+  padding: 5px 14px;
+
+  background: #0c1d17;
+  border: 1px solid #203d32;
+  border-radius: 14px;
+}
+
+.booking-details-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  padding: 13px 0;
+
+  border-bottom: 1px solid #20382f;
+}
+
+.booking-details-row:last-child {
+  border-bottom: none;
+}
+
+.booking-details-row span {
+  color: #91aa9e;
+  font-size: 11px;
+}
+
+.booking-details-row strong {
+  color: #ffffff;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+#detailBookingStatus {
+  color: #ffcd45;
+}
+
+.booking-details-close {
+  width: 100%;
+
+  margin-top: 20px;
+  padding: 13px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #43ce79;
+  color: #09271a;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.member-status-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  border-radius: 50px;
+  background: rgba(22, 101, 52, 0.18);
+  color: #4ade80;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.member-status-badge[hidden] {
+  display: none;
+}
+
+.member-status-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: rgba(74, 222, 128, 0.15);
+  color: #4ade80;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+/* JMP REWARDS ENHANCEMENT */
+
+.reward-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.reward-stamp-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  color: #4ade80;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.reward-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.reward-info strong {
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.reward-requirement {
+  color: #91a9a2;
+  font-size: 11px;
+}
+
+.reward-state {
+  flex-shrink: 0;
+  color: #9ba9a6;
+  font-size: 10px;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+.reward-state[data-state="available"] {
+  color: #4ade80;
+  font-weight: bold;
+}
+
+.reward-state[data-state="redeemed"] {
+  color: #9ba9a6;
+}
+
+.reward-state[data-state="locked"] {
+  color: #818b8a;
+}
+
+/* JMP REWARDS SUMMARY */
+
+.rewards-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 15px 12px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg, #18362e, #142622
+  );
+  border: 1px solid rgba(74, 222, 128, 0.20);
+}
+
+.summary-card small {
+  color: #a8c5b8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.summary-card strong {
+  color: #4ade80;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.summary-card:nth-child(2) strong {
+  color: #ffffff;
+}
+
+.summary-card span {
+  color: #91aaa5;
+  font-size: 11px;
+}
+
+/* JMP PREMIUM REWARD POPUP */
+.jmp-reward-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+.jmp-reward-popup {
+  width: 100%;
+  max-width: 350px;
+  box-sizing: border-box;
+  padding: 28px 22px;
+  border: 1px solid #315044;
+  border-radius: 24px;
+  background: linear-gradient(
+    160deg, #19342c, #101e20
+  );
+  color: #ffffff;
+  text-align: center;
+  box-shadow: 0 15px 45px #0009;
+}
+
+.jmp-reward-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #1b4232;
+  font-size: 34px;
+}
+
+.jmp-reward-brand {
+  color: #4ade80;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.jmp-reward-popup h2 {
+  margin: 12px 0 8px;
+  color: #ffffff;
+}
+
+.jmp-reward-popup p {
+  color: #a7bdb6;
+  font-size: 13px;
+}
+
+.jmp-popup-reward-name {
+  margin: 20px 0 12px;
+  padding-top: 18px;
+  border-top: 1px solid #315044;
+  color: #4ade80;
+  font-size: 21px;
+}
+
+.jmp-popup-status {
+  display: inline-block;
+  padding: 8px 15px;
+  border-radius: 30px;
+  background: #1b4232;
+  color: #4ade80;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.jmp-popup-instruction {
+  margin: 18px 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: #0d201c;
+  line-height: 1.5;
+}
+
+.jmp-popup-close {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #24834e;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.jmp-popup-close:active {
+  transform: scale(0.98);
+}
+
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="icon-192.png" alt="JMP">
+
+  <div>
+    <h1>
+      <span style="color:#00C853;">J</span><span style="color:#FFFFFF;">M</span><span style="color:#FF1744;">P</span> Car Wash &amp; Auto Detailing
+    </h1>
+    <small>Just More Perfection</small>
+  </div>
+</header>
+<section id="home" class="view">
+<p class="muted">Welcome to</p><h2>Digital Loyalty Rewards</h2>
+<div class="card green"><small>YOUR LOYALTY CARD</small><div class="row"><h2 id="stampCount">0 / 10 Stamps</h2><span>🚘</span></div><div class="stamps" id="stamps"></div><small>Collect 10 stamps for a FREE CAR WASH!</small></div><button class="primary refresh-home-btn" id="refreshCard">
+  ⟳ REFRESH LOYALTY CARD
+</button>
+<div class="actions"><button data-view="booking">Book Now</button><button data-view="payment">Payments</button></div>
+<h2 style="margin-top:26px">Rewards preview</h2><div class="card">🎁 Unlock exclusive discounts as you collect stamps.</div>
+<p class="notice" id="homeStatus">App Version 2.3 • Login to view your actual loyalty stamps.</p>
+</section>
+<section id="rewards" class="view" hidden>
+
+<h2>My Discounts &amp; Rewards</h2>
+
+<!-- JMP REWARDS SUMMARY -->
+<div class="rewards-summary">
+
+  <div class="summary-card">
+    <small>AVAILABLE REWARDS</small>
+    <strong id="availableRewardCount">00</strong>
+    <span>Ready to redeem</span>
+  </div>
+
+  <div class="summary-card">
+    <small>CURRENT CYCLE</small>
+    <strong id="currentRewardCycle">--</strong>
+    <span>Loyalty cycle</span>
+  </div>
+
+</div>
+
+<div class="card" id="rewardList"></div>
+
+<p class="notice" id="rewardStatus">Login to see your reward eligibility.</p></section>
+<section id="booking" class="view" hidden>
+  <h2>Reserve Your Spot</h2>
+
+  <div class="card" style="margin-top:16px;">
+    <h3>Choose Your Service</h3>
+
+    <label for="bookingService">Select Service</label>
+    <select id="bookingService">
+  <option value="">-- Select Service --</option>
+
+  <option value="CAR Wash w/ FREE Vacuum & Tire Black">
+    CAR Wash w/ FREE Vacuum & Tire Black
+  </option>
+
+  <option value="Hyper Dressing (ARMOR ALL)">
+    Hyper Dressing (ARMOR ALL)
+  </option>
+
+  <option value="Hand Wax">Hand Wax</option>
+
+  <option value="Machine Wax (Buffing)">
+    Machine Wax (Buffing)
+  </option>
+
+  <option value="Bac-to-Zero">Bac-to-Zero</option>
+
+  <option value="Engine Wash (Regular)">
+    Engine Wash (Regular)
+  </option>
+
+  <option value="Engine Steam Wash (Waterless)">
+    Engine Steam Wash (Waterless)
+  </option>
+
+  <option value="Acid Rain Removal">
+    Acid Rain Removal
+  </option>
+
+  <option value="ALL IN PACKAGES">
+    ALL IN PACKAGES
+  </option>
+
+  <option value="DETAILING SERVICES">
+    DETAILING SERVICES
+  </option>
+
+  <option value="Motor Wash">Motor Wash</option>
+
+  <option value="Bajaj Wash">Bajaj Wash</option>
+
+  <option value="Tricycle Wash">Tricycle Wash</option>
+
+  <option value="OTHERS">OTHERS</option>
+</select>
+
+    <label for="bookingDate">Select Date</label>
+    <input id="bookingDate" type="date" required>
+
+    <label for="bookingTime">Select Time</label>
+    <select id="bookingTime" required>
+      <option value="">-- Select Time --</option>
+      <option value="05:00">5:00 AM</option>
+      <option value="06:00">6:00 AM</option>
+      <option value="07:00">7:00 AM</option>
+      <option value="08:00">8:00 AM</option>
+      <option value="09:00">9:00 AM</option>
+      <option value="10:00">10:00 AM</option>
+      <option value="11:00">11:00 AM</option>
+      <option value="12:00">12:00 PM</option>
+      <option value="13:00">1:00 PM</option>
+      <option value="14:00">2:00 PM</option>
+      <option value="15:00">3:00 PM</option>
+      <option value="16:00">4:00 PM</option>
+      <option value="17:00">5:00 PM</option>
+      <option value="18:00">6:00 PM</option>
+      <option value="19:00">7:00 PM</option>
+      <option value="20:00">8:00 PM</option>
+      <option value="21:00">9:00 PM</option>
+      <option value="22:00">10:00 PM</option>
+    </select>
+
+    <p class="muted">
+      Operating Hours: 5:00 AM – 10:00 PM
+    </p>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h3>Booking Summary</h3>
+
+    <p>Service:
+      <strong id="summaryService">Not selected</strong>
+    </p>
+
+    <p>Date:
+      <strong id="summaryDate">Not selected</strong>
+    </p>
+
+    <p>Time:
+      <strong id="summaryTime">Not selected</strong>
+    </p>
+
+    <p>Status:
+  <strong id="summaryStatus">Not submitted</strong>
+   </p>
+
+    <button id="confirmBooking"
+            class="primary"
+            type="button">
+      CONFIRM BOOKING
+    </button>
+
+    <p id="bookingMessage" class="muted"></p>
+<div class="my-bookings">
+  <h3>My Bookings</h3>
+
+  <div class="booking-tabs">
+    <button type="button" class="booking-tab active"
+      data-booking-tab="upcoming">
+      Upcoming
+    </button>
+
+    <button type="button" class="booking-tab"
+      data-booking-tab="history">
+      History
+    </button>
+  </div>
+
+  <div id="myBookingsList">
+    <p class="booking-empty">
+      Log in to view your bookings.
+    </p>
+  </div>
+
+<!-- BOOKING HISTORY PAGINATION -->
+<div id="bookingPagination"
+     class="booking-pagination"
+     hidden>
+
+  <button type="button"
+          id="bookingPrevPage"
+          class="booking-page-btn">
+    ‹ PREV
+  </button>
+
+  <span id="bookingPageInfo">
+    Page 1 of 1
+  </span>
+
+  <button type="button"
+          id="bookingNextPage"
+          class="booking-page-btn">
+    NEXT ›
+  </button>
+
+</div>
+
+  <button type="button" id="refreshBookings"
+    class="refresh-bookings-btn">
+    ⟳ REFRESH MY BOOKINGS
+  </button>
+</div>
+</section>
+
+<!-- ================= MY PAYMENTS START ================= -->
+
+<section id="payment" class="view" hidden>
+
+<style>
+
+#payment{
+  color:#ffffff;
+}
+
+#payment .pay-header{
+  margin-bottom:20px;
+}
+
+#payment .pay-header h2{
+  font-size:28px;
+  margin-bottom:6px;
+}
+
+#payment .pay-subtitle{
+  color:#a9bdb5;
+  font-size:14px;
+}
+
+#payment .pay-card{
+  background:linear-gradient(145deg,#103b2e,#071f18);
+  border:1px solid #285443;
+  border-radius:22px;
+  padding:20px;
+  margin-bottom:16px;
+  box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+#payment .pay-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:18px;
+}
+
+#payment .pay-title{
+  font-size:17px;
+  font-weight:700;
+}
+
+#payment .gcash-badge{
+  background:#0875ed;
+  color:#fff;
+  padding:6px 14px;
+  border-radius:20px;
+  font-weight:bold;
+  font-size:13px;
+}
+
+#payment .qr-box{
+  background:#ffffff;
+  border-radius:18px;
+  padding:20px 15px;
+  text-align:center;
+  color:#17201d;
+}
+
+#payment .qr-logo{
+  color:#0875ed;
+  font-size:27px;
+  font-weight:900;
+  font-style:italic;
+  margin-bottom:14px;
+}
+
+#payment .qr-image{
+  display:block;
+  width:100%;
+  max-width:260px;
+  height:auto;
+  margin:0 auto;
+  border-radius:8px;
+}
+
+#payment .qr-caption{
+  margin-top:14px;
+  font-size:13px;
+  color:#46554f;
+}
+
+#payment .qr-link{
+  display:inline-block;
+  color:#0875ed;
+  font-size:12px;
+  margin-top:10px;
+}
+
+#payment .pay-divider{
+  height:1px;
+  background:#285443;
+  margin:22px 0;
+}
+
+#payment .pay-label{
+  color:#a9bdb5;
+  font-size:13px;
+  margin-bottom:8px;
+}
+
+#payment .number-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+#payment .gcash-number{
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:1px;
+  color:#ffffff;
+  min-width:0;
+  flex:1;
+}
+
+#payment .copy-btn{
+  background:#198754;
+  color:#ffffff;
+  border:none;
+  border-radius:10px;
+  padding:11px 15px;
+  cursor:pointer;
+  font-size:13px;
+  font-weight:700;
+  white-space:nowrap;
+  transition:.2s;
+}
+
+#payment .copy-btn:hover{
+  background:#22a96a;
+}
+
+#payment .account-box{
+  margin-top:18px;
+  background:rgba(255,255,255,.05);
+  padding:14px;
+  border-radius:12px;
+}
+
+#payment .account-name{
+  font-size:18px;
+  font-weight:700;
+}
+
+#payment .instruction-title{
+  font-size:18px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+#payment .instruction-row{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin:14px 0;
+}
+
+#payment .step-number{
+  width:28px;
+  height:28px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:#198754;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  font-size:13px;
+}
+
+#payment .step-text{
+  color:#d6e4de;
+  font-size:14px;
+  line-height:1.6;
+}
+
+#payment .verification-box{
+  background:rgba(218,164,55,.08);
+  border:1px solid rgba(218,164,55,.35);
+  border-radius:14px;
+  padding:15px;
+  color:#f0d28b;
+  font-size:13px;
+  line-height:1.6;
+}
+
+#payment .pay-footer{
+  text-align:center;
+  color:#8ca69b;
+  font-size:12px;
+  margin:18px 0;
+}
+
+@media(max-width:380px){
+
+  #payment .pay-card{
+    padding:15px;
+  }
+
+  #payment .gcash-number{
+    font-size:19px;
+  }
+
+  #payment .copy-btn{
+    padding:10px;
+  }
+
+}
+
+/* JMP SUBMIT PAYMENT FORM */
+
+#payment .submit-card{
+  background:linear-gradient(145deg,#103b2e,#071f18);
+  border:1px solid #285443;
+  border-radius:22px;
+  padding:20px;
+  margin-bottom:16px;
+  box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+#payment .submit-heading{
+  font-size:19px;
+  font-weight:800;
+  margin-bottom:8px;
+  color:#ffffff;
+}
+
+#payment .submit-description{
+  color:#a9bdb5;
+  font-size:13px;
+  line-height:1.6;
+  margin-bottom:20px;
+}
+
+#payment .submit-field{
+  margin-bottom:16px;
+}
+
+#payment .submit-field label{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  color:#d6e4de;
+  margin-bottom:8px;
+}
+
+#payment .submit-input{
+  width:100%;
+  box-sizing:border-box;
+  background:#173d30;
+  border:1px solid #32604e;
+  border-radius:12px;
+  padding:14px;
+  color:#ffffff;
+  font-size:15px;
+  outline:none;
+}
+
+#payment .submit-input:focus{
+  border-color:#28b875;
+  box-shadow:0 0 0 3px rgba(40,184,117,.12);
+}
+
+#payment .submit-input::placeholder{
+  color:#89a99b;
+}
+
+#payment .receipt-box{
+  border:1px dashed #39755a;
+  background:rgba(255,255,255,.03);
+  border-radius:14px;
+  padding:20px 12px;
+  text-align:center;
+}
+
+#payment .receipt-box input{
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  color:#d6e4de;
+  font-size:13px;
+}
+
+#payment .receipt-box input::file-selector-button{
+  background:#198754;
+  color:#ffffff;
+  border:none;
+  border-radius:8px;
+  padding:10px 12px;
+  margin-right:8px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+#payment .receipt-hint{
+  color:#a9bdb5;
+  font-size:12px;
+  margin-top:12px;
+}
+
+#payment .receipt-preview{
+  display:block;
+  max-width:100%;
+  max-height:230px;
+  margin:14px auto 0;
+  border-radius:10px;
+  object-fit:contain;
+}
+
+#payment .receipt-preview[hidden]{
+  display:none;
+}
+
+#payment .submit-payment-btn{
+  width:100%;
+  background:#198754;
+  color:#ffffff;
+  border:none;
+  border-radius:12px;
+  padding:15px;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
+}
+
+#payment .submit-payment-btn:hover{
+  background:#22a96a;
+}
+
+#payment .submit-payment-btn:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+#payment .submit-message{
+  margin-top:14px;
+  font-size:13px;
+  line-height:1.6;
+}
+
+#payment .submit-message:empty{
+  display:none;
+}
+
+#payment .submit-message.success{
+  color:#75e6a7;
+}
+
+#payment .submit-message.error{
+  color:#ff9696;
+}
+
+#payment .submit-note{
+  margin-top:14px;
+  color:#a9bdb5;
+  font-size:12px;
+  text-align:center;
+  line-height:1.6;
+}
+
+@media(max-width:380px){
+  #payment .submit-card{
+    padding:15px;
+  }
+}
+
+</style>
+
+
+<div class="pay-header">
+
+  <h2>My Payments</h2>
+
+  <p class="pay-subtitle">
+    Fast, easy and convenient payments.
+  </p>
+
+</div>
+
+
+<!-- GCASH PAYMENT CARD -->
+
+<div class="pay-card">
+
+  <div class="pay-top">
+
+    <span class="pay-title">
+      GCash Payment
+    </span>
+
+    <span class="gcash-badge">
+      GCash
+    </span>
+
+  </div>
+
+
+  <!-- QR CODE -->
+
+  <div class="qr-box">
+
+    <div class="qr-logo">
+      GCash
+    </div>
+
+    <img
+      id="jmpPaymentQR"
+      class="qr-image"
+      src="https://drive.google.com/thumbnail?id=13YldSOQRIcbzIgWT7R2KJQjNhvcGO7rF&sz=w1000"
+      alt="JMP Car Wash GCash QR Code"
+      loading="lazy"
+      onerror="this.style.display='none';document.getElementById('jmpQRMessage').textContent='QR Code unavailable. Please use the GCash number below.';"
+    >
+
+    <div
+      id="jmpQRMessage"
+      class="qr-caption"
+      role="status"
+    >
+      Scan the QR Code using your GCash app.
+    </div>
+
+    <a
+      class="qr-link"
+      href="https://drive.google.com/file/d/13YldSOQRIcbzIgWT7R2KJQjNhvcGO7rF/view"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Open QR Code Image
+    </a>
+
+  </div>
+
+
+  <div class="pay-divider"></div>
+
+
+  <!-- GCASH NUMBER -->
+
+  <div class="pay-label">
+    GCash Number
+  </div>
+
+  <div class="number-row">
+
+    <span
+      id="jmpGcashNumber"
+      class="gcash-number"
+    >
+      09616542349
+    </span>
+
+    <button
+      id="jmpCopyGcash"
+      class="copy-btn"
+      type="button"
+    >
+      Copy Number
+    </button>
+
+  </div>
+
+  <p
+    id="jmpCopyMessage"
+    role="status"
+    style="color:#7ee2ad;font-size:12px;margin-top:8px;"
+  ></p>
+
+
+  <!-- ACCOUNT NAME -->
+
+  <div class="account-box">
+
+    <div class="pay-label">
+      Account Name
+    </div>
+
+    <div class="account-name">
+      JOEY P.
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- PAYMENT INSTRUCTIONS -->
+
+<div class="pay-card">
+
+  <div class="instruction-title">
+    How to Pay
+  </div>
+
+  <div class="instruction-row">
+
+    <span class="step-number">1</span>
+
+    <span class="step-text">
+      Open your GCash app.
+    </span>
+
+  </div>
+
+  <div class="instruction-row">
+
+    <span class="step-number">2</span>
+
+    <span class="step-text">
+      Scan the QR Code or send your payment
+      to the GCash number above.
+    </span>
+
+  </div>
+
+  <div class="instruction-row">
+
+    <span class="step-number">3</span>
+
+    <span class="step-text">
+      Enter the payment amount and confirm
+      the transaction.
+    </span>
+
+  </div>
+
+  <div class="instruction-row">
+
+    <span class="step-number">4</span>
+
+    <span class="step-text">
+      Save your payment receipt and present
+      it to our staff for verification.
+    </span>
+
+  </div>
+
+</div>
+
+
+<!-- VERIFICATION NOTICE -->
+
+<!-- JMP SUBMIT PAYMENT FORM -->
+
+<div class="submit-card">
+
+  <div class="submit-heading">
+    Submit Payment
+  </div>
+
+  <div class="submit-description">
+    Already paid via GCash? Submit your payment
+    details and receipt for staff verification.
+  </div>
+
+  <form id="jmpPaymentForm">
+
+    <div class="submit-field">
+
+      <label for="jmpPayAmount">
+        Payment Amount (₱)
+      </label>
+
+      <input
+        class="submit-input"
+        type="number"
+        id="jmpPayAmount"
+        placeholder="Enter amount"
+        min="1"
+        step="0.01"
+        required
+      >
+
+    </div>
+
+    <div class="submit-field">
+
+      <label for="jmpPayReference">
+        GCash Reference Number
+      </label>
+
+      <input
+        class="submit-input"
+        type="text"
+        id="jmpPayReference"
+        placeholder="Enter reference number"
+        maxlength="100"
+        required
+      >
+
+    </div>
+
+    <div class="submit-field">
+
+      <label for="jmpPayReceipt">
+        Payment Receipt
+      </label>
+
+      <div class="receipt-box">
+
+        <input
+          type="file"
+          id="jmpPayReceipt"
+          accept="image/jpeg,image/png,application/pdf"
+          required
+        >
+
+        <div class="receipt-hint">
+          JPG, PNG or PDF — Maximum 5 MB
+        </div>
+
+        <img
+          id="jmpReceiptPreview"
+          class="receipt-preview"
+          alt="Payment receipt preview"
+          hidden
+        >
+
+      </div>
+
+    </div>
+
+    <button
+      type="submit"
+      class="submit-payment-btn"
+      id="jmpSubmitPaymentBtn"
+    >
+      Submit Payment
+    </button>
+
+    <div
+      id="jmpPaymentMessage"
+      class="submit-message"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <div class="submit-note">
+      All submitted payments are subject to
+      manual staff verification.
+    </div>
+
+  </form>
+
+</div>
+
+<!-- JMP PAYMENT HISTORY START -->
+
+<div class="jmp-history-card">
+
+  <div class="jmp-history-header">
+    <div>
+      <h3>My Payment History</h3>
+      <p>Track your submitted payments.</p>
+    </div>
+
+    <button type="button" id="jmpRefreshPayments">
+      ↻ Refresh
+    </button>
+  </div>
+
+  <div id="jmpPaymentHistory" aria-live="polite">
+    <div class="jmp-history-empty">
+      Your payment history will appear here.
+    </div>
+  </div>
+
+  <!-- PAYMENT HISTORY PAGINATION -->
+<div id="jmpPaymentPagination"
+     class="jmp-payment-pagination"
+     hidden>
+
+  <button type="button"
+          id="jmpPaymentPrevPage"
+          class="jmp-payment-page-btn">
+    ‹ PREV
+  </button>
+
+  <span id="jmpPaymentPageInfo">
+    Page 1 of 1
+  </span>
+
+  <button type="button"
+          id="jmpPaymentNextPage"
+          class="jmp-payment-page-btn">
+    NEXT ›
+  </button>
+
+</div>
+
+</div>
+
+<style>
+
+/* ===== PAYMENT HISTORY PAGINATION ===== */
+
+.jmp-payment-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.jmp-payment-pagination[hidden] {
+  display: none;
+}
+
+.jmp-payment-page-btn {
+  flex: 1;
+  background: #132b20;
+  border: 1px solid #286346;
+  color: #72d895;
+  padding: 12px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.jmp-payment-page-btn:hover {
+  background: #1b4932;
+}
+
+.jmp-payment-page-btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+#jmpPaymentPageInfo {
+  color: #a9bdb5;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.jmp-history-card {
+  margin: 16px 0;
+  padding: 18px;
+  background: #0b291e;
+  border: 1px solid #245442;
+  border-radius: 20px;
+  color: #fff;
+}
+
+.jmp-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.jmp-history-header h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #fff;
+}
+
+.jmp-history-header p {
+  margin: 0;
+  font-size: 12px;
+  color: #a5c4b7;
+}
+
+#jmpRefreshPayments {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid #27855e;
+  border-radius: 8px;
+  background: #145c40;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jmp-history-empty {
+  padding: 20px 10px;
+  text-align: center;
+  color: #a5c4b7;
+  font-size: 13px;
+  border: 1px dashed #315b49;
+  border-radius: 12px;
+}
+
+.jmp-payment-record {
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 1px solid #28513f;
+  border-radius: 14px;
+  background: #102f23;
+}
+
+.jmp-payment-record:last-child {
+  margin-bottom: 0;
+}
+
+.jmp-record-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.jmp-record-amount {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.jmp-record-status {
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.jmp-status-pending {
+  background: #493b18;
+  color: #ffd36a;
+}
+
+.jmp-status-approved {
+  background: #174b32;
+  color: #72e6a3;
+}
+
+.jmp-status-rejected {
+  background: #51262b;
+  color: #ff9292;
+}
+
+.jmp-record-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.jmp-record-row span {
+  color: #a5c4b7;
+}
+
+.jmp-record-row strong {
+  color: #fff;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.jmp-record-notes {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #0b291e;
+  color: #c5d9cf;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+#jmpRefreshPayments:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+</style>
+
+<!-- JMP PAYMENT HISTORY SCRIPT START -->
+
+<script>
+(function(){
+
+  const historyBox =
+    document.getElementById('jmpPaymentHistory');
+
+  const refreshBtn =
+    document.getElementById('jmpRefreshPayments');
+
+  if(!historyBox || !refreshBtn) return;
+
+// ===== JMP PAYMENT HISTORY PAGINATION =====
+let jmpPaymentPage = 1;
+const jmpPaymentsPerPage = 1;
+let jmpPaymentRecords = [];
+
+  function renderPaymentHistory(payments){
+
+  jmpPaymentRecords = Array.isArray(payments)
+    ? payments
+    : [];
+
+  jmpPaymentPage = 1;
+
+  renderPaymentPage();
+}
+
+
+function renderPaymentPage(){
+
+  historyBox.replaceChildren();
+
+  const pagination =
+    document.getElementById('jmpPaymentPagination');
+
+  const prevBtn =
+    document.getElementById('jmpPaymentPrevPage');
+
+  const nextBtn =
+    document.getElementById('jmpPaymentNextPage');
+
+  const pageInfo =
+    document.getElementById('jmpPaymentPageInfo');
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(
+      jmpPaymentRecords.length / jmpPaymentsPerPage
+    )
+  );
+
+  jmpPaymentPage = Math.max(
+    1,
+    Math.min(jmpPaymentPage, totalPages)
+  );
+
+  if (pagination && prevBtn && nextBtn && pageInfo) {
+
+    pagination.hidden =
+      jmpPaymentRecords.length <= jmpPaymentsPerPage;
+
+    pageInfo.textContent =
+      'Page ' + jmpPaymentPage + ' of ' + totalPages;
+
+    prevBtn.disabled = jmpPaymentPage === 1;
+
+    nextBtn.disabled =
+      jmpPaymentPage === totalPages;
+
+    prevBtn.onclick = function(){
+
+      if (jmpPaymentPage > 1) {
+        jmpPaymentPage--;
+        renderPaymentPage();
+      }
+
+    };
+
+    nextBtn.onclick = function(){
+
+      if (jmpPaymentPage < totalPages) {
+        jmpPaymentPage++;
+        renderPaymentPage();
+      }
+
+    };
+
+  }
+
+  const payments = jmpPaymentRecords;
+
+    if(!Array.isArray(payments) || payments.length === 0){
+      historyBox.textContent =
+        'No payment history yet.';
+      return;
+    }
+
+    const start =
+  (jmpPaymentPage - 1) * jmpPaymentsPerPage;
+
+const visiblePayments = payments.slice(
+  start,
+  start + jmpPaymentsPerPage
+);
+
+visiblePayments.forEach(function(p){
+
+      const card = document.createElement('div');
+      card.style.cssText =
+        'padding:14px;margin:10px 0;' +
+        'border:1px solid #245442;' +
+        'border-radius:12px;background:#102e25;' +
+        'line-height:1.7;';
+
+      const status = String(p.status || '').toUpperCase();
+
+      const statusColor =
+        status === 'APPROVED' ? '#50d47d' :
+        status === 'REJECTED' ? '#ff7777' :
+        '#ffd36a';
+
+      const details = [
+        ['Payment ID', p.paymentId],
+        ['Amount', '₱' + Number(p.amount || 0).toFixed(2)],
+        ['Method', p.method],
+        ['Reference', p.reference],
+        ['Date', p.date ? new Date(p.date).toLocaleString('en-PH') : '—']
+      ];
+
+      details.forEach(function(item){
+
+        const line = document.createElement('div');
+        line.textContent = item[0] + ': ' + (item[1] || '—');
+        card.appendChild(line);
+
+      });
+
+      const statusLine = document.createElement('div');
+      statusLine.style.color = statusColor;
+      statusLine.style.fontWeight = 'bold';
+      statusLine.textContent = 'Status: ' + status;
+      card.appendChild(statusLine);
+
+      if(p.notes){
+        const note = document.createElement('div');
+        note.textContent = 'Staff notes: ' + p.notes;
+        card.appendChild(note);
+      }
+
+      historyBox.appendChild(card);
+
+    });
+
+  }
+
+  async function loadPaymentHistory(){
+
+  refreshBtn.disabled = true;
+  historyBox.textContent = 'Loading payments...';
+
+  try{
+
+    if(!session || !session.token){
+      throw new Error('Please log in again.');
+    }
+
+    const payments = await callBackend(
+      'getCustomerPayments',
+      [session.token]
+    );
+
+    renderPaymentHistory(payments);
+
+  }catch(error){
+
+    historyBox.textContent =
+      'Unable to load payment history. ' +
+      (error.message || error);
+
+  }finally{
+
+    refreshBtn.disabled = false;
+
+  }
+
+}
+
+  refreshBtn.addEventListener('click', loadPaymentHistory);
+
+loadPaymentHistory();
+
+})();
+</script>
+
+<!-- JMP PAYMENT HISTORY SCRIPT END -->
+
+<!-- JMP PAYMENT HISTORY END -->
+
+<!-- JMP SUBMIT PAYMENT FORM END -->
+
+<!-- JMP PAYMENT RECEIPT PREVIEW START -->
+
+<script>
+(function(){
+
+  const receiptInput =
+    document.getElementById('jmpPayReceipt');
+
+  const receiptPreview =
+    document.getElementById('jmpReceiptPreview');
+
+  const paymentMessage =
+    document.getElementById('jmpPaymentMessage');
+
+  let previewUrl = null;
+
+  function showReceiptMessage(message, isError){
+
+    paymentMessage.textContent = message;
+
+    paymentMessage.style.color =
+      isError ? '#ff7777' : '#50d47d';
+
+  }
+
+  function clearReceiptPreview(){
+
+    if(previewUrl){
+      URL.revokeObjectURL(previewUrl);
+      previewUrl = null;
+    }
+
+    receiptPreview.hidden = true;
+    receiptPreview.removeAttribute('src');
+
+  }
+
+  receiptInput.addEventListener('change', function(){
+
+    clearReceiptPreview();
+
+    showReceiptMessage('', false);
+
+    const file = this.files[0];
+
+    if(!file) return;
+
+    const allowedTypes = [
+      'image/jpeg',
+      'image/png',
+      'application/pdf'
+    ];
+
+    const maxSize = 5 * 1024 * 1024;
+
+    // Validate file type
+    if(!allowedTypes.includes(file.type)){
+
+      showReceiptMessage(
+        'Invalid file. Please upload JPG, PNG or PDF only.',
+        true
+      );
+
+      this.value = '';
+
+      return;
+    }
+
+    // Validate file size
+    if(file.size > maxSize){
+
+      showReceiptMessage(
+        'Receipt must not exceed 5 MB.',
+        true
+      );
+
+      this.value = '';
+
+      return;
+    }
+
+    // Validate empty file
+    if(file.size === 0){
+
+      showReceiptMessage(
+        'The selected file is empty.',
+        true
+      );
+
+      this.value = '';
+
+      return;
+    }
+
+    // Image preview
+    if(file.type.startsWith('image/')){
+
+      previewUrl = URL.createObjectURL(file);
+
+      receiptPreview.src = previewUrl;
+
+      receiptPreview.hidden = false;
+
+      receiptPreview.style.display = 'block';
+
+      receiptPreview.style.width = '100%';
+
+      receiptPreview.style.maxWidth = '250px';
+
+      receiptPreview.style.maxHeight = '350px';
+
+      receiptPreview.style.objectFit = 'contain';
+
+      receiptPreview.style.margin = '15px auto 0';
+
+      receiptPreview.style.borderRadius = '10px';
+
+    }
+
+    // PDF confirmation
+    if(file.type === 'application/pdf'){
+
+      showReceiptMessage(
+        'PDF selected: ' + file.name,
+        false
+      );
+
+    } else {
+
+      showReceiptMessage(
+        'Receipt ready to submit.',
+        false
+      );
+
+    }
+
+  });
+
+})();
+</script>
+
+<!-- JMP PAYMENT RECEIPT PREVIEW END -->
+
+<!-- JMP PAYMENT SUBMISSION START -->
+
+<script>
+(function(){
+
+  const form =
+    document.getElementById('jmpPaymentForm');
+
+  const amountInput =
+    document.getElementById('jmpPayAmount');
+
+  const referenceInput =
+    document.getElementById('jmpPayReference');
+
+  const receiptInput =
+    document.getElementById('jmpPayReceipt');
+
+  const preview =
+    document.getElementById('jmpReceiptPreview');
+
+  const submitBtn =
+    document.getElementById('jmpSubmitPaymentBtn');
+
+  const message =
+    document.getElementById('jmpPaymentMessage');
+
+  let submitting = false;
+
+  const allowedTypes = [
+    'image/jpeg',
+    'image/png',
+    'application/pdf'
+  ];
+
+  const maxSize = 5 * 1024 * 1024;
+
+  // Payment notification
+  function showMessage(text, isError){
+
+    message.textContent = text;
+
+    message.style.color =
+      isError ? '#ff7777' : '#50d47d';
+
+    message.style.whiteSpace = 'pre-line';
+
+    message.style.lineHeight = '1.6';
+
+    message.style.marginTop = '15px';
+
+  }
+
+  // Convert receipt to Base64
+  function convertToBase64(file){
+
+    return new Promise(function(resolve, reject){
+
+      const reader = new FileReader();
+
+      reader.onload = function(){
+
+        resolve(reader.result);
+
+      };
+
+      reader.onerror = function(){
+
+        reject(
+          new Error('Unable to read receipt file.')
+        );
+
+      };
+
+      reader.readAsDataURL(file);
+
+    });
+
+  }
+
+  // Submit payment
+  form.addEventListener('submit', async function(event){
+
+    event.preventDefault();
+
+    // Prevent duplicate clicks
+    if(submitting) return;
+
+    if(!form.reportValidity()) return;
+
+    const amount =
+      Number(amountInput.value);
+
+    const reference =
+      referenceInput.value.trim();
+
+    const file =
+      receiptInput.files[0];
+
+    // Amount validation
+    if(!Number.isFinite(amount) || amount <= 0){
+
+      showMessage(
+        'Please enter a valid payment amount.',
+        true
+      );
+
+      return;
+
+    }
+
+    // Reference validation
+    if(!reference){
+
+      showMessage(
+        'Please enter your GCash reference number.',
+        true
+      );
+
+      return;
+
+    }
+
+    // Receipt validation
+    if(!file){
+
+      showMessage(
+        'Please upload your payment receipt.',
+        true
+      );
+
+      return;
+
+    }
+
+    if(!allowedTypes.includes(file.type)){
+
+      showMessage(
+        'Only JPG, PNG and PDF receipts are allowed.',
+        true
+      );
+
+      return;
+
+    }
+
+    if(file.size === 0 || file.size > maxSize){
+
+      showMessage(
+        'Receipt must be valid and not exceed 5 MB.',
+        true
+      );
+
+      return;
+
+    }
+
+    submitting = true;
+
+    submitBtn.disabled = true;
+
+    submitBtn.textContent =
+      'Submitting Payment...';
+
+    showMessage(
+      'Uploading your receipt. Please wait...',
+      false
+    );
+
+    try{
+
+      // Convert file
+      const fileData =
+        await convertToBase64(file);
+
+      // Send to JMP Payment Backend
+const result = await window.jmpSubmitPayment({
+
+  amount: amount,
+  method: 'GCash',
+  reference: reference,
+  fileData: fileData,
+  fileName: file.name,
+  mimeType: file.type
+
+});
+
+      // Check actual backend response
+      if(!result || result.success !== true){
+
+        throw new Error(
+          result?.message ||
+          'Unable to confirm payment submission.'
+        );
+
+      }
+
+      // Successful submission
+      showMessage(
+
+        '✓ Payment submitted successfully!\n\n' +
+
+        'Payment ID: ' +
+        result.paymentId + '\n\n' +
+
+        'Status: ' +
+        result.status + '\n\n' +
+
+        'Please wait for staff verification.',
+
+        false
+
+      );
+
+      // Clear form
+      form.reset();
+
+      // Clear receipt preview
+      preview.hidden = true;
+
+      preview.style.display = 'none';
+
+      preview.removeAttribute('src');
+
+     // JMP AUTO REFRESH PAYMENT HISTORY
+     document.getElementById('jmpRefreshPayments')?.click();
+
+    }catch(error){
+
+      showMessage(
+
+        'Payment submission could not be confirmed.\n\n' +
+
+        (error.message || 'Please contact staff.') +
+
+        '\n\nCheck with staff before submitting again.',
+
+        true
+
+      );
+
+    }finally{
+
+      submitting = false;
+
+      submitBtn.disabled = false;
+
+      submitBtn.textContent =
+        'Submit Payment';
+
+    }
+
+  });
+
+})();
+</script>
+
+<!-- JMP PAYMENT SUBMISSION END -->
+
+<div class="verification-box">
+
+  <strong>Payment Verification</strong>
+
+  <p style="margin:8px 0 0;">
+
+    All payments are subject to manual staff
+    verification. Paying through this page
+    does not automatically confirm your
+    payment or booking.
+
+  </p>
+
+</div>
+
+
+<div class="pay-footer">
+
+  JMP Car Wash and Auto Detailing
+
+  <br>
+
+  Just More Perfection
+
+</div>
+
+
+<script>
+
+(function(){
+
+  const copyBtn =
+    document.getElementById("jmpCopyGcash");
+
+  const copyMessage =
+    document.getElementById("jmpCopyMessage");
+
+  const gcashNumber = "09616542349";
+
+  if(!copyBtn) return;
+
+  copyBtn.addEventListener("click", async function(){
+
+    try{
+
+      if(
+        navigator.clipboard &&
+        window.isSecureContext
+      ){
+
+        await navigator.clipboard.writeText(
+          gcashNumber
+        );
+
+      }else{
+
+        const temp =
+          document.createElement("textarea");
+
+        temp.value = gcashNumber;
+
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+
+        document.body.appendChild(temp);
+
+        temp.focus();
+        temp.select();
+
+        const copied =
+          document.execCommand("copy");
+
+        temp.remove();
+
+        if(!copied){
+          throw new Error("Copy failed");
+        }
+
+      }
+
+      copyBtn.textContent = "Copied!";
+
+      copyMessage.textContent =
+        "GCash number copied successfully.";
+
+      setTimeout(function(){
+
+        copyBtn.textContent = "Copy Number";
+
+        copyMessage.textContent = "";
+
+      },2500);
+
+    }catch(error){
+
+      copyMessage.textContent =
+        "Please manually copy: " + gcashNumber;
+
+    }
+
+  });
+
+})();
+
+</script>
+
+</section>
+
+<!-- ================= MY PAYMENTS END ================= -->
+
+<section id="profile" class="view" hidden><h2>My Account</h2>
+<div class="card account-card">
+
+<!-- JMP ACTIVE MEMBER BADGE -->
+<div class="member-status-badge" id="memberStatusBadge" hidden>
+  <span class="member-status-icon">✓</span>
+  <span>ACTIVE MEMBER</span>
+</div>
+
+<div id="loginPanel"><h3>Customer Login</h3>
+<p class="register-line">New customer? <button type="button" class="text-link" data-register>REGISTER HERE</button></p>
+<form id="loginForm" class="login-form">
+<label class="sr-only" for="customerId">Customer ID</label>
+<input id="customerId" autocomplete="username" placeholder="Customer ID (e.g. JMP001)" required>
+<label class="sr-only" for="password">Password</label>
+<div class="pass-row"><input id="password" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" id="toggle" aria-label="Show password" aria-pressed="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg></button></div>
+<button class="primary" id="submit" type="submit">LOGIN</button>
+<p id="loginMessage" class="login-msg" role="alert"></p>
+</form>
+<button type="button" class="create-account" data-register>CREATE ACCOUNT</button>
+<p id="registerMessage" class="register-msg" role="status"></p>
+<div class="social"><strong>FOLLOW US ON FACEBOOK</strong><a href="https://www.facebook.com/people/JMP-CarWash-and-Auto-Detailing/100088498555392/" target="_blank" rel="noopener noreferrer"><span class="fb-icon" aria-hidden="true">f</span><span>JMP Car Wash &amp; Auto Detailing</span></a></div>
+</div></div>
+<div class="card account-card" id="customerDashboard" hidden><h3 id="customerName">My Account</h3><p id="customerDetails"></p><p id="cardStatus" class="status" role="status"></p>
+
+<!-- Hidden customer information for booking -->
+<input id="bookingName" type="hidden">
+<input id="bookingCustomerId" type="hidden">
+<input id="bookingVehicle" type="hidden">
+<input id="bookingPlate" type="hidden">
+
+<button type="button" class="logout" id="logoutButton">LOG OUT</button></div>
+<div class="card account-card" id="activationPanel" hidden>
+<h3>Create Account</h3>
+<p class="register-line">Already have an account? <button type="button" class="text-link" id="backLogin">BACK TO LOGIN</button></p>
+<p class="register-msg">For customers who already have a registered Customer ID and mobile number.</p>
+<form id="activationForm" class="login-form">
+<label for="activationId">Customer ID</label><input id="activationId" autocomplete="username" placeholder="Customer ID (e.g. JMP001)" required>
+<label for="activationMobile">Registered Mobile Number</label><input id="activationMobile" type="tel" autocomplete="tel" placeholder="Registered mobile number" required>
+<label for="activationPassword">New Password</label><div class="pass-row"><input id="activationPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required><button type="button" id="toggleActivation" aria-label="Show password">Show</button></div>
+<label for="activationConfirm">Confirm Password</label><input id="activationConfirm" type="password" autocomplete="new-password" minlength="8" placeholder="Confirm password" required>
+<p class="register-msg">Use at least 8 characters, including a letter and a number.</p>
+<button type="submit" class="primary">CREATE ACCOUNT</button>
+<p id="activationMessage" class="login-msg" role="alert"></p>
+</form>
+<div class="social"><strong>NEW CUSTOMER?</strong><p>Register first to receive your customer details.</p><a href="https://docs.google.com/forms/d/e/1FAIpQLSdfudUlIV4xn4Dp0fFopelm89tXllYRqqUae64TC7pLiSn1Hg/viewform" target="_blank" rel="noopener noreferrer">OPEN CUSTOMER REGISTRATION</a></div>
+</div>
+</section>
+</main>
+<nav class="nav" aria-label="Main navigation">
+<button class="active" data-view="home"><span>⌂</span>Home</button>
+<button data-view="rewards"><span>☆</span>Rewards</button>
+<button data-view="booking"><span>▣</span>Booking</button>
+<button data-view="payment"><span>₱</span>Payments</button>
+<button data-view="profile"><span>♙</span>Account</button>
+</nav>
+
+<script>
+'use strict';
+const views=['home','rewards','booking','payment','profile'];
+const $=id=>document.getElementById(id);
+
+function showView(id) {
+
+  if (!views.includes(id)) return;
+
+  // Mga page na kailangan ng customer login
+  const protectedViews = [
+    'rewards',
+    'booking',
+    'payment'
+  ];
+
+  // Check customer login session
+  const isLoggedIn = !!readSession();
+
+  // Redirect sa My Account kapag walang login
+  if (protectedViews.includes(id) && !isLoggedIn) {
+
+    id = 'profile';
+
+    const loginMessage = $('loginMessage');
+
+    if (loginMessage) {
+      loginMessage.textContent =
+        'Please login to access this feature.';
+    }
+
+  }
+
+  // Display selected page
+  views.forEach(v => {
+    $(v).hidden = v !== id;
+  });
+
+  // Update bottom navigation
+  document.querySelectorAll('.nav button').forEach(b => {
+    b.classList.toggle(
+      'active',
+      b.dataset.view === id
+    );
+  });
+
+  window.scrollTo(0, 0);
+
+}
+
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+const rewards=[[3,'5% Discount in WASH'],[4,'10% Discount Engine Wash'],[7,'10% Discount in WASH'],[9,'10% Discount WAX Services'],[10,'FREE CAR WASH']];
+const stamps=[];
+for(let i=1;i<=10;i++){const el=document.createElement('div');el.className='stamp';el.textContent=i;$('stamps').append(el);stamps.push(el);}
+
+const rewardEls = rewards.map(([n, label]) => {
+
+  const el = document.createElement('div');
+  el.className = 'reward reward-item';
+
+  const badge = document.createElement('div');
+  badge.className = 'reward-stamp-badge';
+  badge.textContent = n;
+
+  const info = document.createElement('div');
+  info.className = 'reward-info';
+
+  const title = document.createElement('strong');
+  title.textContent = label;
+
+  const subtitle = document.createElement('small');
+  subtitle.className = 'reward-requirement';
+  subtitle.textContent = n + ' stamps required';
+
+  info.append(title, subtitle);
+
+  const detail = document.createElement('small');
+  detail.className = 'reward-state';
+  detail.textContent = 'Locked';
+
+  el.append(badge, info, detail);
+
+  $('rewardList').append(el);
+
+  return { n, detail };
+});
+
+// JMP Premium Reward Popup
+$('rewardList').addEventListener('click', (event) => {
+  const reward = event.target.closest('.reward-item');
+  if (!reward) return;
+
+  const state = reward.querySelector('.reward-state');
+  const title = reward.querySelector('.reward-info strong');
+
+  if (!state || !title) return;
+  if (state.dataset.state !== 'available') return;
+
+  const oldPopup = document.getElementById('jmpRewardPopup');
+  if (oldPopup) oldPopup.remove();
+
+  const overlay = document.createElement('div');
+  overlay.id = 'jmpRewardPopup';
+  overlay.className = 'jmp-reward-overlay';
+
+  const popup = document.createElement('div');
+  popup.className = 'jmp-reward-popup';
+
+  const icon = document.createElement('div');
+  icon.className = 'jmp-reward-icon';
+  icon.textContent = '🎁';
+
+  const brand = document.createElement('small');
+  brand.className = 'jmp-reward-brand';
+  brand.textContent = 'JMP CAR WASH • REWARDS';
+
+  const heading = document.createElement('h2');
+  heading.textContent = 'Congratulations!';
+
+  const message = document.createElement('p');
+  message.textContent =
+    'You have unlocked an exclusive reward.';
+
+  const rewardName = document.createElement('h3');
+  rewardName.className = 'jmp-popup-reward-name';
+  rewardName.textContent = title.textContent;
+
+  const status = document.createElement('div');
+  status.className = 'jmp-popup-status';
+  status.textContent = '✓ AVAILABLE TO REDEEM';
+
+  const instruction = document.createElement('p');
+  instruction.className = 'jmp-popup-instruction';
+  instruction.textContent =
+    'Show this reward to our staff to redeem.';
+
+  const closeButton = document.createElement('button');
+  closeButton.type = 'button';
+  closeButton.className = 'jmp-popup-close';
+  closeButton.textContent = 'DONE';
+
+  closeButton.onclick = () => overlay.remove();
+
+  overlay.onclick = (e) => {
+    if (e.target === overlay) overlay.remove();
+  };
+
+  popup.append(
+    icon,
+    brand,
+    heading,
+    message,
+    rewardName,
+    status,
+    instruction,
+    closeButton
+  );
+
+  overlay.appendChild(popup);
+  document.body.appendChild(overlay);
+});
+
+// Paste the deployed /exec URL of the Apps Script bridge here.
+const BRIDGE_URL='https://script.google.com/macros/s/AKfycbzBlbEPoF-alXubUvlch8Y6iIo7Y8rzb50WZtGeoRyWvKEFr2XC1YNUQ7VLc65xRcbp5Q/exec';
+const SESSION_KEY='jmp_pwa_session_v23';
+const SESSION_MS=30*60*1000;
+let session=null, frame=null, ready=null, pending=new Map(), requestSeq=0, generation=0;
+function showError(id,error){$(id).textContent=error?.message||'Something went wrong. Please try again.';}
+function resetUI(){
+ $('stampCount').textContent='0 / 10 Stamps';stamps.forEach((el,i)=>{el.classList.remove('filled');el.textContent=i+1;});
+ $('homeStatus').textContent='App Version 2.3 • Login to view your actual loyalty stamps.';
+ $('rewardStatus').textContent='Login to see your reward eligibility.';
+ rewardEls.forEach(({n,detail})=>detail.textContent=n+' stamps');
+ $('customerName').textContent='My Account';$('customerDetails').textContent='';$('cardStatus').textContent='';
+ $('customerDashboard').hidden=true;$('activationPanel').hidden=true;$('loginPanel').hidden=false;
+}
+function clearSession() {
+  session = null;
+  sessionStorage.removeItem(SESSION_KEY);
+
+  const memberBadge = document.getElementById('memberStatusBadge');
+
+  if (memberBadge) {
+    memberBadge.hidden = true;
+  }
+
+  resetUI();
+}
+function isGoogleBridgeOrigin(origin){try{const u=new URL(origin);return u.protocol==='https:'&&(u.hostname==='script.google.com'||u.hostname.endsWith('.googleusercontent.com'));}catch{return false;}}
+function setupBridge() {
+  if (ready) return ready;
+
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:[?#]|$)/.test(BRIDGE_URL)) {
+    return Promise.reject(
+      new Error('Backend is not configured yet.')
+    );
+  }
+
+  ready = new Promise((resolve, reject) => {
+
+    frame = document.createElement('iframe');
+    frame.hidden = true;
+    frame.title = 'JMP backend connection';
+
+    const candidates = new Set();
+
+    let connected = false;
+    let handshakeTimer = null;
+    let listener = null;
+
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error('Backend connection timed out.'));
+    }, 15000);
+
+    function cleanup() {
+      clearTimeout(timeout);
+      clearInterval(handshakeTimer);
+
+      if (listener) {
+        window.removeEventListener('message', listener);
+      }
+    }
+
+    function sendHello() {
+      if (!frame || !frame.contentWindow || connected) {
+        return;
+      }
+
+      const outer = frame.contentWindow;
+
+      for (let i = 0; i < outer.length; i++) {
+        const inner = outer[i];
+
+        if (!inner) continue;
+
+        candidates.add(inner);
+
+        console.log('JMP Testing inner frame:', i);
+
+        inner.postMessage({
+          channel: 'jmp-pwa-v1',
+          type: 'hello'
+        }, '*');
+      }
+    }
+
+    listener = event => {
+      const data = event.data;
+
+      if (!data || data.channel !== 'jmp-pwa-v1') {
+        return;
+      }
+
+            if (!isGoogleBridgeOrigin(event.origin)) {
+        return;
+      }
+
+      // Automatically identify the correct GAS inner iframe
+      if (data.type === 'bridge-probe' && !connected) {
+        candidates.add(event.source);
+
+        console.log(
+          'JMP Bridge probe received:',
+          event.origin
+        );
+
+        event.source.postMessage({
+          channel: 'jmp-pwa-v1',
+          type: 'hello'
+        }, event.origin);
+
+        return;
+      }
+
+      if (
+        data.type === 'ready' &&
+        candidates.has(event.source) &&
+        !connected
+      ) {
+
+        connected = true;
+
+        frame.jmpPeer = event.source;
+        frame.jmpOrigin = event.origin;
+
+        clearTimeout(timeout);
+        clearInterval(handshakeTimer);
+
+        console.log(
+          'JMP Backend connected:',
+          event.origin
+        );
+
+        resolve();
+        return;
+      }
+
+      if (
+        data.type === 'result' &&
+        event.source === frame.jmpPeer &&
+        event.origin === frame.jmpOrigin &&
+        pending.has(data.id)
+      ) {
+        const p = pending.get(data.id);
+
+        pending.delete(data.id);
+        clearTimeout(p.timer);
+
+        if (data.ok) {
+          p.resolve(data.value);
+        } else {
+          p.reject(
+            new Error(data.error || 'Request failed.')
+          );
+        }
+      }
+    };
+
+    window.addEventListener('message', listener);
+
+    frame.onload = () => {
+      sendHello();
+      handshakeTimer = setInterval(sendHello, 1000);
+    };
+
+    frame.onerror = () => {
+      cleanup();
+      reject(new Error('Backend connection failed.'));
+    };
+
+    frame.src =
+      BRIDGE_URL +
+      (BRIDGE_URL.includes('?') ? '&' : '?') +
+      'page=pwaBridge';
+
+    document.body.append(frame);
+
+  }).catch(err => {
+    frame?.remove();
+    frame = null;
+    ready = null;
+    throw err;
+  });
+
+  return ready;
+}
+
+async function callBackend(method, args) {
+  await setupBridge();
+
+  const id = String(++requestSeq);
+
+  return new Promise((resolve, reject) => {
+
+    const timer = setTimeout(() => {
+      pending.delete(id);
+
+      reject(
+        new Error('Request timed out. Please try again.')
+      );
+    }, method === 'submitCustomerPayment' ? 60000 : 20000);
+
+    pending.set(id, {
+      resolve,
+      reject,
+      timer
+    });
+
+    frame.jmpPeer.postMessage(
+      {
+        channel: 'jmp-pwa-v1',
+        type: 'call',
+        id,
+        method,
+        args
+      },
+      frame.jmpOrigin
+    );
+  });
+}
+
+// JMP PAYMENT BACKEND CONNECTOR START
+
+window.jmpSubmitPayment = function(payment){
+
+  if(!readSession()){
+
+    return Promise.reject(
+      new Error(
+        'Your session has expired. Please login again.'
+      )
+    );
+
+  }
+
+  return callBackend(
+    'submitCustomerPayment',
+    [
+      session.token,
+      payment
+    ]
+  );
+
+};
+
+// JMP PAYMENT BACKEND CONNECTOR END
+
+function saveSession(token){session={token,expiresAt:Date.now()+SESSION_MS};sessionStorage.setItem(SESSION_KEY,JSON.stringify(session));}
+function readSession(){try{const value=JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null');if(value&&typeof value.token==='string'&&Date.now()<value.expiresAt){session=value;return true;}}catch{}clearSession();return false;}
+function renderCard(data){
+ if(!data||!data.customerId)throw new Error('Invalid customer card response.');
+ const count=Math.max(0,Math.min(10,Math.floor(Number(data.stamps)||0)));
+ $('stampCount').textContent=count+' / 10 Stamps';
+ stamps.forEach((el,i)=>{el.classList.toggle('filled',i<count);el.textContent=i<count?'✓':i+1;});
+ $('customerName').textContent=data.name||'My Account';
+ const customerInfo = document.createElement('div');
+customerInfo.className = 'customer-info';
+
+function addCustomerInfoRow(label, value) {
+  const row = document.createElement('div');
+  row.className = 'customer-info-row';
+
+  const span = document.createElement('span');
+  span.textContent = label;
+
+  const strong = document.createElement('strong');
+  strong.textContent = value || '-';
+
+  row.append(span, strong);
+  customerInfo.appendChild(row);
+}
+
+addCustomerInfoRow('Customer ID', data.customerId);
+addCustomerInfoRow('Vehicle', data.vehicle);
+addCustomerInfoRow('Plate Number', data.plate);
+
+$('customerDetails').replaceChildren(customerInfo);
+
+// JMP Booking - Automatic Customer Information
+$('bookingName').value = data.name || '';
+$('bookingCustomerId').value = data.customerId || '';
+$('bookingVehicle').value = data.vehicle || '';
+$('bookingPlate').value = data.plate || '';
+
+ $('homeStatus').textContent='App Version 2.3 • Connected to your loyalty account.';
+ $('rewardStatus').textContent='Your current cycle: '+(data.cycle||'—');
+ const serverRewards=Array.isArray(data.rewards)?data.rewards:[];
+
+// JMP Automatic Rewards Summary
+const availableCount = rewardEls.filter(({n}) => {
+  const reward = serverRewards.find(
+    r => Number(r.milestone) === n
+  );
+
+  return String(reward?.status || '')
+    .trim()
+    .toUpperCase() === 'AVAILABLE';
+}).length;
+
+$('availableRewardCount').textContent =
+  String(availableCount).padStart(2, '0');
+
+$('currentRewardCycle').textContent =
+  String(data.cycle ?? '--').padStart(2, '0');
+
+ rewardEls.forEach(({n, detail}) => {
+
+  const r = serverRewards.find(
+    x => Number(x.milestone) === n
+  );
+
+  const status = r && r.status
+    ? String(r.status)
+    : count >= n
+      ? 'Reached — check with staff'
+      : 'Locked';
+
+  detail.textContent = status;
+
+  const normalized = status
+    .trim()
+    .toLowerCase();
+
+  if (normalized === 'available') {
+
+    detail.dataset.state = 'available';
+
+  } else if (normalized === 'redeemed') {
+
+    detail.dataset.state = 'redeemed';
+
+  } else if (
+    normalized.includes('reached')
+  ) {
+
+    detail.dataset.state = 'available';
+
+  } else {
+
+    detail.dataset.state = 'locked';
+
+  }
+
+});
+
+ $('cardStatus').textContent='Check Your Discounts & Rewards';
+ $('loginPanel').hidden=true;$('activationPanel').hidden=true;$('customerDashboard').hidden=false;
+$('memberStatusBadge').hidden = false;
+}
+async function loadCard(){
+ if(!session||Date.now()>=session.expiresAt){clearSession();$('loginMessage').textContent='Session expired. Please log in again.';return;}
+ const current=session, g=generation;
+ $('cardStatus').textContent='Loading loyalty card…';
+ try{const data=await callBackend('getCustomerLoyaltyCard',[current.token]);if(session===current&&g===generation)renderCard(data);}
+ catch(error){if(session===current&&g===generation){clearSession();showError('loginMessage',error);}}
+}
+function setBusy(btn,busy){btn.disabled=busy;}
+const pw=$('password'),toggle=$('toggle'),ap=$('activationPassword'),at=$('toggleActivation');
+toggle.onclick=()=>{const show=pw.type==='password';pw.type=show?'text':'password';toggle.setAttribute('aria-label',show?'Hide password':'Show password');toggle.setAttribute('aria-pressed',String(show));};
+at.onclick=()=>{const show=ap.type==='password';ap.type=show?'text':'password';at.textContent=show?'Hide':'Show';at.setAttribute('aria-label',show?'Hide password':'Show password');};
+document.querySelectorAll('[data-register]').forEach(b=>b.addEventListener('click',()=>{$('loginPanel').hidden=true;$('activationPanel').hidden=false;$('activationId').focus();}));
+$('backLogin').onclick=()=>{$('activationPanel').hidden=true;$('loginPanel').hidden=false;$('customerId').focus();};
+$('loginForm').onsubmit=async e=>{
+ e.preventDefault();const btn=$('submit');setBusy(btn,true);$('loginMessage').textContent='Signing in…';
+ const g=++generation;
+ try{const result=await callBackend('customerLogin',[$('customerId').value.trim(),pw.value]);if(!result?.token)throw new Error('No session token returned.');if(g!==generation)return;saveSession(result.token);await loadCard();}
+ catch(error){if(g===generation)showError('loginMessage',error);}
+ finally{pw.value='';setBusy(btn,false);}
+};
+$('activationForm').onsubmit=async e=>{
+ e.preventDefault();const btn=e.currentTarget.querySelector('[type=submit]'),confirm=$('activationConfirm').value;
+ if(ap.value.length<8||!/[A-Za-z]/.test(ap.value)||!/[0-9]/.test(ap.value)){$('activationMessage').textContent='Use at least 8 characters, including a letter and a number.';return;}
+ if(ap.value!==confirm){$('activationMessage').textContent='Passwords do not match.';return;}
+ setBusy(btn,true);$('activationMessage').textContent='Creating account…';
+ try{const result=await callBackend('createCustomerPassword',[$('activationId').value.trim(),$('activationMobile').value.trim(),ap.value,confirm]);$('activationMessage').textContent=result?.message||'Account created. Please log in.';$('activationId').value='';$('activationMobile').value='';setTimeout(()=>{if(!$('activationPanel').hidden){$('activationPanel').hidden=true;$('loginPanel').hidden=false;$('loginMessage').textContent='Account created. Please log in.';}},1500);}
+ catch(error){showError('activationMessage',error);}
+ finally{ap.value='';$('activationConfirm').value='';setBusy(btn,false);}
+};
+$('refreshCard').onclick=loadCard;
+$('logoutButton').onclick=async()=>{const old=session;generation++;clearSession();$('loginMessage').textContent='You have logged out.';if(old){try{await callBackend('customerLogout',[old.token]);}catch{}}};
+if(readSession()){loadCard();}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('service-worker.js').catch(console.error));}
+
+// ===== JMP BOOKING SUMMARY =====
+
+function updateBookingSummary() {
+  const service = $('bookingService');
+  const date = $('bookingDate');
+  const time = $('bookingTime');
+
+  if (!service || !date || !time) return;
+
+  $('summaryService').textContent =
+    service.value || 'Not selected';
+
+  if (date.value) {
+    const selectedDate = new Date(
+      date.value + 'T12:00:00'
+    );
+
+    $('summaryDate').textContent =
+      selectedDate.toLocaleDateString('en-PH', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+  } else {
+    $('summaryDate').textContent = 'Not selected';
+  }
+
+  $('summaryTime').textContent =
+    time.value
+      ? time.options[time.selectedIndex].text
+      : 'Not selected';
+}
+
+$('bookingService').addEventListener(
+  'change', updateBookingSummary
+);
+
+$('bookingDate').addEventListener(
+  'change', updateBookingSummary
+);
+
+$('bookingTime').addEventListener(
+  'change', updateBookingSummary
+);
+
+updateBookingSummary();
+
+// ===== JMP BOOKING VALIDATION =====
+
+$('confirmBooking').addEventListener('click', async function() {
+
+  const btn = $('confirmBooking');
+
+// Prevent duplicate submission
+if (btn.disabled || btn.dataset.submitted === 'true') {
+  return;
+}
+
+let bookingSuccess = false;
+
+const customerName = $('bookingName').value.trim();
+const customerId = $('bookingCustomerId').value.trim();
+const service = $('bookingService').value;
+const date = $('bookingDate').value;
+
+let time = $('bookingTime').value;
+
+if (time) {
+  const match = time.match(
+    /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i
+  );
+
+  if (match) {
+    let hour = Number(match[1]);
+    const minute = match[2];
+    const period = match[3].toUpperCase();
+
+    if (period === 'PM' && hour !== 12) {
+      hour += 12;
+    }
+
+    if (period === 'AM' && hour === 12) {
+      hour = 0;
+    }
+
+    time = String(hour).padStart(2, '0') +
+      ':' + minute;
+  }
+}
+
+const message = $('bookingMessage');
+
+  message.textContent = '';
+  message.style.color = '#ff7777';
+
+  // Validate customer
+  if (!customerName || !customerId) {
+    message.textContent =
+      'Please log in to your customer account first.';
+    return;
+  }
+
+  // Validate service
+  if (!service) {
+    message.textContent =
+      'Please select your preferred service.';
+    $('bookingService').focus();
+    return;
+  }
+
+  // Validate date
+  if (!date) {
+    message.textContent =
+      'Please select your booking date.';
+    $('bookingDate').focus();
+    return;
+  }
+
+  // Philippine time
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Manila',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(new Date());
+
+  const parts = Object.fromEntries(
+    today.map(p => [p.type, p.value])
+  );
+
+  const todayPH =
+    `${parts.year}-${parts.month}-${parts.day}`;
+
+  if (date < todayPH) {
+    message.textContent =
+      'Please select today or a future date.';
+    $('bookingDate').focus();
+    return;
+  }
+
+  // Validate time
+  if (!time) {
+    message.textContent =
+      'Please select your preferred time.';
+    $('bookingTime').focus();
+    return;
+  }
+
+  // Validate active customer session
+  if (!session || !session.token ||
+      Date.now() >= session.expiresAt) {
+    message.textContent =
+      'Your session has expired. Please log in again.';
+    return;
+  }
+
+  // Prevent double click
+  if (btn.disabled) return;
+
+  btn.disabled = true;
+  btn.textContent = 'SUBMITTING...';
+
+  message.style.color = '#a9c8bb';
+  message.textContent =
+    'Submitting your booking request...';
+
+  try {
+
+    const result = await callBackend(
+      'createCustomerBooking',
+      [
+        session.token,
+        {
+          service: service,
+          date: date,
+          time: time
+        }
+      ]
+    );
+
+    if (!result || !result.success) {
+      throw new Error(
+        'Unable to submit booking.'
+      );
+    }
+
+    bookingSuccess = true;
+    btn.dataset.submitted = 'true';
+
+    $('refreshBookings').click();
+
+    $('summaryStatus').textContent = 'PENDING';
+
+    message.style.color = '#50d47d';
+
+    message.textContent =
+      'Booking submitted successfully!\n' +
+      'Booking ID: ' + result.bookingId + '\n' +
+      'Status: ' + result.status + '\n' +
+      'Please wait for staff confirmation.';
+
+    console.log(
+      'JMP Booking submitted:',
+      result
+    );
+
+  } catch (error) {
+
+    message.style.color = '#ff7777';
+
+    message.textContent =
+      error.message ||
+      'Booking submission failed.';
+
+  } finally {
+
+  if (bookingSuccess) {
+
+    // Keep button disabled after success
+    btn.disabled = true;
+    btn.textContent = '✓ BOOKING SUBMITTED';
+    btn.style.opacity = '0.65';
+    btn.style.cursor = 'not-allowed';
+
+  } else {
+
+    // Allow retry if submission failed
+    btn.disabled = false;
+    btn.textContent = 'CONFIRM BOOKING';
+    btn.style.opacity = '1';
+    btn.style.cursor = 'pointer';
+
+  }
+}
+
+});
+// ===== JMP MY BOOKINGS =====
+
+let customerBookings = [];
+let activeBookingTab = 'upcoming';
+
+// ===== BOOKING HISTORY PAGINATION =====
+let bookingCurrentPage = 1;
+const bookingPerPage = 5;
+
+// ===== BOOKING PAGINATION BUTTONS =====
+$('bookingPrevPage').addEventListener('click', () => {
+  if (bookingCurrentPage > 1) {
+    bookingCurrentPage--;
+    renderMyBookings();
+  }
+});
+
+$('bookingNextPage').addEventListener('click', () => {
+  bookingCurrentPage++;
+  renderMyBookings();
+});
+
+async function loadMyBookings() {
+  const list = $('myBookingsList');
+
+  if (!session || !session.token) {
+    list.textContent = 'Log in to view your bookings.';
+    return;
+  }
+
+  list.textContent = 'Loading your bookings...';
+
+  try {
+    const result = await callBackend(
+      'getCustomerBookings',
+      [session.token]
+    );
+
+    customerBookings = Array.isArray(result)
+      ? result
+      : [];
+
+    renderMyBookings();
+
+  } catch (error) {
+    list.textContent =
+      error.message || 'Unable to load bookings.';
+  }
+}
+// ===== JMP BOOKING DETAILS MODAL =====
+
+function showBookingDetails(b) {
+  console.log('JMP BOOKING DATA:', b);
+
+  const modal = $('bookingDetailsModal');
+
+  $('detailBookingId').textContent =
+    b.bookingId || 'Not available';
+
+  $('detailService').textContent =
+    b.service || b.serviceName || 'Not available';
+
+  $('detailVehicleSize').textContent =
+  b.vehicleType || b.vehicle_type || 'Not available';
+
+  $('detailBookingDate').textContent =
+    formatBookingDate(b.date || b.bookingDate);
+
+  $('detailBookingTime').textContent =
+    formatBookingTime(b.time || b.bookingTime);
+
+  $('detailBookingStatus').textContent =
+    b.status || 'Not available';
+
+  modal.hidden = false;
+}
+
+function closeBookingDetailsModal() {
+  $('bookingDetailsModal').hidden = true;
+}
+
+// Initialize Booking Details Modal
+document.addEventListener('DOMContentLoaded', () => {
+
+  $('closeBookingDetails').addEventListener(
+    'click',
+    closeBookingDetailsModal
+  );
+
+  $('closeBookingDetailsBtn').addEventListener(
+    'click',
+    closeBookingDetailsModal
+  );
+
+  $('bookingDetailsModal').addEventListener(
+    'click',
+    function(event) {
+      if (event.target === this) {
+        closeBookingDetailsModal();
+      }
+    }
+  );
+
+});
+
+function renderMyBookings() {
+  const list = $('myBookingsList');
+
+  const historyStatuses = [
+  'COMPLETED',
+  'CANCELLED',
+  'CANCELED',
+  'REJECTED',
+  'NO_SHOW',
+  'NO SHOW'
+];
+
+  const filtered = customerBookings.filter(b => {
+    const status = String(b.status || '')
+      .trim().toUpperCase();
+
+    return activeBookingTab === 'history'
+      ? historyStatuses.includes(status)
+      : !historyStatuses.includes(status);
+  });
+
+  list.replaceChildren();
+
+  // ===== BOOKING HISTORY PAGINATION =====
+const pagination = $('bookingPagination');
+const prevBtn = $('bookingPrevPage');
+const nextBtn = $('bookingNextPage');
+const pageInfo = $('bookingPageInfo');
+
+let visibleBookings = filtered;
+
+if (activeBookingTab === 'history' && filtered.length > 0) {
+
+  const totalPages = Math.ceil(
+    filtered.length / bookingPerPage
+  );
+
+  bookingCurrentPage = Math.min(
+    Math.max(1, bookingCurrentPage),
+    totalPages
+  );
+
+  const startIndex =
+    (bookingCurrentPage - 1) * bookingPerPage;
+
+  visibleBookings = filtered.slice(
+    startIndex,
+    startIndex + bookingPerPage
+  );
+
+  pagination.hidden = totalPages <= 1;
+
+  pageInfo.textContent =
+    `Page ${bookingCurrentPage} of ${totalPages}`;
+
+  prevBtn.disabled = bookingCurrentPage === 1;
+  nextBtn.disabled = bookingCurrentPage === totalPages;
+
+} else {
+
+  pagination.hidden = true;
+
+  if (activeBookingTab !== 'history') {
+    bookingCurrentPage = 1;
+  }
+
+}
+
+  if (!filtered.length) {
+    const empty = document.createElement('p');
+    empty.className = 'booking-empty';
+    empty.textContent =
+      activeBookingTab === 'history'
+        ? 'No booking history yet.'
+        : 'No upcoming bookings.';
+    list.appendChild(empty);
+    return;
+  }
+
+  visibleBookings.forEach(b => {
+    const card = document.createElement('div');
+    card.className = 'booking-item';
+
+    const statusValue = String(b.status || 'PENDING')
+      .trim().toUpperCase();
+
+    const badgeClass = {
+      PENDING: 'pending',
+      CONFIRMED: 'confirmed',
+      COMPLETED: 'completed',
+      CANCELLED: 'cancelled',
+      CANCELED: 'cancelled',
+      REJECTED: 'cancelled'
+    }[statusValue] || 'pending';
+
+    const dateText = formatBookingDate(b.date);
+    const timeText = formatBookingTime(b.time);
+
+    const heading = document.createElement('div');
+    heading.className = 'booking-item-heading';
+
+    const service = document.createElement('strong');
+    service.textContent = b.service || 'Car Wash';
+
+    const badge = document.createElement('span');
+    badge.className = 'booking-status ' + badgeClass;
+    badge.textContent = statusValue.replace(/_/g, ' ');
+
+    heading.append(service, badge);
+
+    const details = document.createElement('p');
+    details.className = 'booking-item-date';
+    details.textContent = '📅 ' + dateText;
+
+    const time = document.createElement('p');
+    time.className = 'booking-item-time';
+    time.textContent = '🕒 ' + timeText;
+
+    const id = document.createElement('small');
+    id.textContent = 'Booking ID: ' + (b.bookingId || '');
+
+    card.append(heading, details, time, id);
+
+// Show Cancel button for PENDING bookings only
+if (String(b.status || '').trim().toUpperCase() === 'PENDING') {
+
+  const cancelBtn = document.createElement('button');
+
+  cancelBtn.type = 'button';
+  cancelBtn.className = 'cancel-booking-btn';
+  cancelBtn.textContent = 'Cancel Booking';
+
+  cancelBtn.addEventListener('click', () => {
+
+  const modal = $('cancelBookingModal');
+  const confirmBtn = $('confirmCancelBooking');
+  const closeBtn = $('closeCancelBooking');
+
+  $('cancelModalService').textContent =
+    b.service || 'Car Wash';
+
+  $('cancelModalDate').textContent =
+    '📅 ' + dateText;
+
+  $('cancelModalTime').textContent =
+    '🕒 ' + timeText;
+
+  $('cancelModalId').textContent =
+    'Booking ID: ' + (b.bookingId || '');
+
+  modal.hidden = false;
+
+  closeBtn.onclick = () => {
+    modal.hidden = true;
+  };
+
+  confirmBtn.onclick = async () => {
+
+    confirmBtn.disabled = true;
+    closeBtn.disabled = true;
+
+    confirmBtn.textContent = 'Cancelling...';
+
+    try {
+
+      const result = await callBackend(
+        'cancelCustomerBooking',
+        [session.token, b.bookingId]
+      );
+
+      if (!result || result.success !== true) {
+        throw new Error(
+          result?.message || 'Cancellation failed.'
+        );
+      }
+
+      modal.hidden = true;
+
+      await loadMyBookings();
+
+      activeBookingTab = 'history';
+      renderMyBookings();
+
+      $('bookingSuccessModal').hidden = false;
+
+      $('closeBookingSuccess').onclick = () => {
+       $('bookingSuccessModal').hidden = true;
+      };
+
+    } catch (error) {
+
+      window.alert(
+        error.message || 'Unable to cancel booking.'
+      );
+
+    } finally {
+
+      confirmBtn.disabled = false;
+      closeBtn.disabled = false;
+
+      confirmBtn.textContent =
+        'Yes, Cancel Booking';
+    }
+  };
+});
+
+  card.appendChild(cancelBtn);
+}
+// Open Booking Details
+card.style.cursor = 'pointer';
+
+card.addEventListener('click', (event) => {
+  if (event.target.closest('button')) {
+    return;
+  }
+
+  showBookingDetails(b);
+});
+
+list.appendChild(card);
+  });
+}
+
+function formatBookingDate(value) {
+  if (!value) return 'Not selected';
+
+  const parts = String(value).split('-');
+
+  if (parts.length === 3) {
+    const date = new Date(
+      Number(parts[0]),
+      Number(parts[1]) - 1,
+      Number(parts[2])
+    );
+
+    if (!isNaN(date)) {
+      return date.toLocaleDateString('en-PH', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
+  }
+
+  return value;
+}
+
+function formatBookingTime(value) {
+  if (!value) return 'Not selected';
+
+  const match = String(value).match(
+    /^(\d{1,2}):(\d{2})/
+  );
+
+  if (!match) return value;
+
+  const hour = Number(match[1]);
+  const minute = match[2];
+  const period = hour >= 12 ? 'PM' : 'AM';
+  const displayHour = hour % 12 || 12;
+
+  return displayHour + ':' + minute + ' ' + period;
+}
+
+// Refresh button
+$('refreshBookings').addEventListener(
+  'click',
+  loadMyBookings
+);
+
+// Upcoming and History tabs
+document.querySelectorAll('[data-booking-tab]')
+  .forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeBookingTab = btn.dataset.bookingTab;
+
+      document.querySelectorAll('[data-booking-tab]')
+        .forEach(tab => {
+          tab.classList.toggle(
+            'active',
+            tab === btn
+          );
+        });
+
+      renderMyBookings();
+    });
+  });
+
+// Automatically load when opening Booking page
+document.querySelectorAll('[data-view="booking"]')
+  .forEach(btn => {
+    btn.addEventListener('click', () => {
+      loadMyBookings();
+    });
+  });
+</script>
+<!-- JMP CANCEL BOOKING MODAL -->
+<div id="cancelBookingModal"
+     class="cancel-modal"
+     hidden>
+
+  <div class="cancel-modal-box">
+
+    <div class="cancel-modal-icon">✕</div>
+
+    <h2>Cancel Booking?</h2>
+
+    <p class="cancel-modal-desc">
+      Are you sure you want to cancel your booking?
+    </p>
+
+    <div class="cancel-modal-details">
+      <strong id="cancelModalService"></strong>
+      <p id="cancelModalDate"></p>
+      <p id="cancelModalTime"></p>
+      <small id="cancelModalId"></small>
+    </div>
+
+    <button type="button"
+            id="confirmCancelBooking"
+            class="cancel-modal-confirm">
+      Yes, Cancel Booking
+    </button>
+
+    <button type="button"
+            id="closeCancelBooking"
+            class="cancel-modal-close">
+      Keep My Booking
+    </button>
+
+  </div>
+</div>
+<!-- JMP BOOKING SUCCESS MODAL -->
+<div id="bookingSuccessModal"
+     class="cancel-modal"
+     hidden>
+
+  <div class="cancel-modal-box">
+
+    <div class="success-modal-icon">✓</div>
+
+    <h2>Booking Cancelled!</h2>
+
+    <p class="cancel-modal-desc">
+      Your booking has been successfully cancelled.
+    </p>
+
+    <div class="success-status-box">
+      <small>BOOKING STATUS</small>
+      <strong>CANCELLED</strong>
+    </div>
+
+    <button type="button"
+            id="closeBookingSuccess"
+            class="success-modal-btn">
+      Done
+    </button>
+
+  </div>
+</div>
+<!-- JMP BOOKING DETAILS MODAL -->
+<div id="bookingDetailsModal"
+     class="booking-details-modal"
+     hidden>
+
+  <div class="booking-details-box">
+
+    <div class="booking-details-header">
+      <h2>Booking Details</h2>
+
+      <button type="button"
+              id="closeBookingDetails"
+              class="booking-details-x"
+              aria-label="Close">
+        &times;
+      </button>
+    </div>
+
+    <div class="booking-details-content">
+
+      <div class="booking-details-row">
+        <span>Booking ID</span>
+        <strong id="detailBookingId">-</strong>
+      </div>
+
+      <div class="booking-details-row">
+        <span>Service</span>
+        <strong id="detailService">-</strong>
+      </div>
+
+      <div class="booking-details-row">
+        <span>Vehicle Type</span>
+        <strong id="detailVehicleSize">-</strong>
+      </div>
+
+      <div class="booking-details-row">
+        <span>Booking Date</span>
+        <strong id="detailBookingDate">-</strong>
+      </div>
+
+      <div class="booking-details-row">
+        <span>Booking Time</span>
+        <strong id="detailBookingTime">-</strong>
+      </div>
+
+      <div class="booking-details-row">
+        <span>Booking Status</span>
+        <strong id="detailBookingStatus">-</strong>
+      </div>
+
+    </div>
+
+    <button type="button"
+            id="closeBookingDetailsBtn"
+            class="booking-details-close">
+      Close Details
+    </button>
+
+  </div>
+</div>
+
+</body>
+</html>
