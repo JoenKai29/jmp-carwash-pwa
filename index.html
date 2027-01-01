@@ -106,17 +106,29 @@
   border-color: #50d47d;
 }
 
-#booking input[type="date"] {
+#booking input#bookingDate {
     color-scheme: dark;
     -webkit-appearance: auto;
     appearance: auto;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
     display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    -webkit-box-sizing: border-box;
+    height: 48px;
+    padding: 0 14px;
     margin: 0;
-    font: inherit;
+    font-family: inherit;
+    font-size: 14px;
+    border: 1px solid #315043;
+    border-radius: 10px;
+    background: #10231e;
+    color: #f3fff6;
+}
+
+#booking input#bookingDate::-webkit-date-and-time-value {
+    text-align: left;
 }
 
 #booking .muted {
